@@ -1,0 +1,32 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="d-flex justify-content-between align-items-start mb-4">
+      <h1 class="h3 mb-0">{{todo.title}}</h1>
+      {{#if todo.completed}}
+        <span class="badge bg-success fs-6">Done</span>
+      {{else}}
+        <span class="badge bg-warning text-dark fs-6">Pending</span>
+      {{/if}}
+    </div>
+
+    {{#if todo.description}}
+      <p class="text-muted mb-4">{{todo.description}}</p>
+    {{/if}}
+
+    <dl class="row text-muted small mb-4">
+      <dt class="col-sm-3">Created</dt>
+      <dd class="col-sm-9">{{formatDate todo.createdAt}}{{formatDate todo.created_at}}</dd>
+      <dt class="col-sm-3">Updated</dt>
+      <dd class="col-sm-9">{{formatDate todo.updatedAt}}{{formatDate todo.updated_at}}</dd>
+    </dl>
+
+    <div class="d-flex gap-2">
+      <a href="/todos/{{todo.id}}/edit" class="btn btn-primary">Edit</a>
+      <form action="/todos/{{todo.id}}/delete" method="POST"
+            onsubmit="return confirm('Delete this todo?')">
+        <button type="submit" class="btn btn-outline-danger">Delete</button>
+      </form>
+      <a href="/todos" class="btn btn-outline-secondary">Back to list</a>
+    </div>
+  </div>
+</div>

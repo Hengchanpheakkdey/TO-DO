@@ -1,0 +1,41 @@
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h1 class="h3 mb-0">My Todos</h1>
+  <a href="/todos/new" class="btn btn-primary">+ New Todo</a>
+</div>
+
+{{#if hasTodos}}
+  <div class="list-group">
+    {{#each todos}}
+      <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-3">
+        <div class="flex-grow-1">
+          <div class="d-flex align-items-center gap-2">
+            {{#if completed}}
+              <span class="badge bg-success">Done</span>
+            {{else}}
+              <span class="badge bg-warning text-dark">Pending</span>
+            {{/if}}
+            <span class="fw-semibold {{#if completed}}text-decoration-line-through text-muted{{/if}}">
+              {{title}}
+            </span>
+          </div>
+          {{#if description}}
+            <small class="text-muted">{{description}}</small>
+          {{/if}}
+        </div>
+        <div class="d-flex gap-2 flex-shrink-0">
+          <a href="/todos/{{id}}" class="btn btn-sm btn-outline-secondary">View</a>
+          <a href="/todos/{{id}}/edit" class="btn btn-sm btn-outline-primary">Edit</a>
+          <form action="/todos/{{id}}/delete" method="POST"
+                onsubmit="return confirm('Delete this todo?')">
+            <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+          </form>
+        </div>
+      </div>
+    {{/each}}
+  </div>
+{{else}}
+  <div class="text-center py-5 text-muted">
+    <p class="fs-5">No todos yet.</p>
+    <a href="/todos/new" class="btn btn-primary">Create your first todo</a>
+  </div>
+{{/if}}

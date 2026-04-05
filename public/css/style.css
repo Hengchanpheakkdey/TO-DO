@@ -1,0 +1,30 @@
+/* ── Global ── */
+body {
+  background-color: #f8f9fa;
+}
+
+/* ── Navbar ── */
+.navbar-brand {
+  font-size: 1.25rem;
+  letter-spacing: 0.5px;
+}
+
+/* ── Todo list items ── */
+.list-group-item {
+  transition: background-color 0.15s ease;
+}
+
+.list-group-item:hover {
+  background-color: #f1f3f5;
+}
+
+/* ── Completed todo text ── */
+.text-decoration-line-through {
+  opacity: 0.6;
+}
+
+/* ── Error stack trace ── */
+pre {
+  white-space: pre-wrap;
+  word-break: break-all;
+}

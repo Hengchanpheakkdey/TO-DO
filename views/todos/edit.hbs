@@ -1,0 +1,48 @@
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <h1 class="h3 mb-4">Edit Todo</h1>
+
+    {{> flash}}
+
+    <form action="/todos/{{todo.id}}" method="POST">
+      <div class="mb-3">
+        <label for="title" class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+        <input
+          type="text"
+          id="title"
+          name="title"
+          class="form-control"
+          value="{{todo.title}}"
+          required
+          autofocus
+        />
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label fw-semibold">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          class="form-control"
+          rows="3"
+        >{{todo.description}}</textarea>
+      </div>
+
+      <div class="mb-4 form-check">
+        <input
+          type="checkbox"
+          id="completed"
+          name="completed"
+          class="form-check-input"
+          {{checked todo.completed}}
+        />
+        <label for="completed" class="form-check-label">Mark as completed</label>
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="/todos/{{todo.id}}" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
